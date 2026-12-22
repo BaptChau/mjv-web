@@ -36,7 +36,18 @@ make up
 make migrate
 ```
 
-L'application est disponible sur [http://localhost:8000](http://localhost:8000).
+L'application est disponible sur [http://localhost](http://localhost) et l'administration sur
+[http://admin.localhost](http://admin.localhost) (elle n'est pas servie sur le domaine principal).
+
+## Sous-domaines
+
+| Adresse | Application | Configuration |
+|---|---|---|
+| `mj-vaubecourt.fr` | Site public | — |
+| `admin.mj-vaubecourt.fr` | Administration (même application Symfony) | `app.admin_host` dans `config/services.yaml` |
+| `coach.mj-vaubecourt.fr` | coach-km-app (dépôt séparé) | `compose.proxy.yaml` dans ce dépôt |
+
+En production, le TLS et le routage sont gérés par le `Caddyfile` du dépôt `proxy`.
 
 ## Installation manuelle (sans Docker)
 

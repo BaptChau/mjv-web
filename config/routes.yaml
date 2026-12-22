@@ -1,3 +1,18 @@
+# Le sous-domaine d'administration (app.admin_host, voir services.yaml) ne sert
+# que l'administration : toute autre adresse y renvoie au tableau de bord.
+# Déclarée avant les routes publiques, qui sinon y répondraient aussi. Les
+# routes d'administration passent devant grâce à leur priorité.
+admin_fallback:
+    path: /{path}
+    host: '%app.admin_host%'
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::redirectAction
+    defaults:
+        route: admin_dashboard
+        ignoreAttributes: ['path']
+    requirements:
+        # Laisse passer le profiler et la barre de debug (/_profiler, /_wdt)
+        path: '(?!_).*'
+
 controllers:
     resource:
         path: ../src/Controller/

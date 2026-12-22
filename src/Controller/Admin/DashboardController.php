@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class DashboardController extends AbstractDashboardController
 {
-    #[Route('/admin', name: 'admin_dashboard')]
+    #[Route('/admin', name: 'admin_dashboard', host: '%app.admin_host%', priority: 1)]
     public function index(): Response
     {
         $adminUrlGenerator = $this->container->get(AdminUrlGenerator::class);

@@ -8,10 +8,13 @@ use Codeception\Example;
 
 class AdminSecurityCest
 {
+    private const ADMIN = 'http://admin.localhost';
+
     public function loginPageIsAccessible(FunctionalTester $I): void
     {
-        $I->amOnPage('/mjv-admin-connect');
+        $I->amOnPage(self::ADMIN . '/mjv-admin-connect');
         $I->seeResponseCodeIs(200);
+        $I->see('MJV Administration');
     }
 
     /**
@@ -22,12 +25,46 @@ class AdminSecurityCest
     public function adminRoutesRedirectAnonymousUsersToLogin(FunctionalTester $I, Example $example): void
     {
         $I->stopFollowingRedirects();
-        $I->amOnPage($example['url']);
+        $I->amOnPage(self::ADMIN . $example['url']);
         $I->seeResponseCodeIsRedirection();
 
         $I->followRedirect();
         $I->seeCurrentUrlEquals('/mjv-admin-connect');
         $I->seeResponseCodeIs(200);
+    }
+
+    /** The admin must not exist on the public domain. */
+    #[DataProvider('adminUrls')]
+    public function adminRoutesAreNotServedOnThePublicDomain(FunctionalTester $I, Example $example): void
+    {
+        $I->amOnPage($example['url']);
+        $I->seeResponseCodeIs(404);
+    }
+
+    public function loginPageIsNotServedOnThePublicDomain(FunctionalTester $I): void
+    {
+        $I->amOnPage('/mjv-admin-connect');
+        $I->seeResponseCodeIs(404);
+    }
+
+    /** The public site must not be duplicated on the admin subdomain. */
+    #[DataProvider('publicUrls')]
+    public function publicPagesRedirectToTheDashboardOnTheAdminDomain(FunctionalTester $I, Example $example): void
+    {
+        $I->stopFollowingRedirects();
+        $I->amOnPage(self::ADMIN . $example['url']);
+        $I->seeResponseCodeIsRedirection();
+
+        $I->followRedirect();
+        $I->seeCurrentUrlEquals('/admin');
+    }
+
+    protected function publicUrls(): array
+    {
+        return [
+            ['url' => '/'],
+            ['url' => '/forum'],
+        ];
     }
 
     protected function adminUrls(): array
