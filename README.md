@@ -39,6 +39,23 @@ make migrate
 L'application est disponible sur [http://localhost](http://localhost) et l'administration sur
 [http://admin.localhost](http://admin.localhost) (elle n'est pas servie sur le domaine principal).
 
+## Compte administrateur
+
+En local, un compte est créé avec les données de test (rechargées à chaque démarrage de Docker) :
+
+| | |
+|---|---|
+| Adresse | [http://admin.localhost](http://admin.localhost) |
+| Email | `admin@mjv.test` |
+| Mot de passe | `admin-local` |
+
+Ce compte n'existe pas en production : les données de test n'y sont pas installées. Pour créer un vrai
+compte, lancer cette commande sur le serveur. Le mot de passe est demandé ensuite, sans s'afficher :
+
+```bash
+docker compose -f compose.prod.yaml exec app php bin/console app:create-admin prenom@exemple.fr
+```
+
 ## Sous-domaines
 
 | Adresse | Application | Configuration |
