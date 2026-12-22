@@ -83,6 +83,9 @@ COPY .env ./.env
 # Re-copy build assets on top (public/build was added above, but public/ COPY may overwrite)
 COPY --from=node-build /app/public/build ./public/build
 
+# Publish the bundles' assets (EasyAdmin CSS/JS). Fails the build if it can't.
+RUN APP_ENV=prod php bin/console assets:install public --no-debug
+
 # Warmup cache as root before switching user
 RUN php bin/console cache:warmup --env=prod --no-debug || true
 
