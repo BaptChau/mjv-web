@@ -318,6 +318,13 @@ final class TeamServiceTest extends TestCase
         self::assertSame('999', $result);
     }
 
+    public function testDisplayNameIsUnderstandableOutOfContext(): void
+    {
+        self::assertSame('Seniors M, Équipe 1', $this->service->displayName($this->createTeam('Équipe 1', 8, true)));
+        self::assertSame('Seniors F, Équipe 1', $this->service->displayName($this->createTeam('Équipe 1', 8, false)));
+        self::assertSame('U18 Féminine', $this->service->displayName($this->createTeam('u18 Féminine', 7, false)));
+    }
+
     public static function provideGroupedTeams(): iterable
     {
         $makeTeam = static function (string $label, int $category, ?bool $gender): Team {

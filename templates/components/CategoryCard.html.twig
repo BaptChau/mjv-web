@@ -1,0 +1,16 @@
+{# Catégorie, avec un lien direct vers chacune de ses équipes. #}
+{% props entry %}
+<article {{ attributes }}>
+  <twig:Photo :path="(entry.teams|first).photoPath" folder="teams" ratio="aspect-[16/10]" />
+  <h2 class="heading mt-4 mb-2.5 text-3xl"><a href="{{ path('app_team_details', {slug: entry.slug}) }}" class="hover:underline">{{ entry.categoryLabel }}</a></h2>
+  <ul class="divide-y divide-base-300 border-t border-base-300">
+    {% for item in entry.teams %}
+      <li>
+        <a href="{{ path('app_team_show', {slug: entry.slug, id: item.id}) }}" class="group flex min-h-12 items-center justify-between gap-3">
+          <span class="font-bold group-hover:underline">{{ item.label|u.title }}</span>
+          <span class="text-muted"><twig:Gender :value="item.gender" /></span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</article>

@@ -1,0 +1,23 @@
+<footer data-theme="dark" class="border-t border-base-300 bg-base-100 pb-20 text-base-content lg:pb-0">
+  <div class="mx-auto flex max-w-[75rem] flex-wrap gap-x-20 gap-y-10 px-4 py-12 sm:px-6">
+    <div class="flex-[1_1_18rem]">
+      <p class="heading text-2xl">MJ Vaubécourt</p>
+      <p class="mt-2.5 max-w-[36ch] text-muted">Club de handball à Vaubécourt, dans la Meuse.</p>
+      <p class="mt-6 text-sm text-muted">© {{ 'now'|date('Y') }} Maison des jeunes Vaubécourt handball</p>
+    </div>
+    {% for column in [
+      {title: 'Le sport', links: [['app_team_index', 'Équipes'], ['app_calendar', 'Calendrier'], ['app_news', 'Actualités']]},
+      {title: 'Le club', links: [['app_club', 'Présentation'], ['app_forum', 'Forum'], ['app_contact', 'Contact']]},
+      {title: 'Informations', links: [['app_mentions_legales', 'Mentions légales'], ['app_politique_confidentialite', 'Confidentialité']]},
+    ] %}
+      <div>
+        <h2 class="mb-2 font-bold text-primary">{{ column.title }}</h2>
+        <ul>
+          {% for link in column.links %}
+            <li><a href="{{ path(link[0]) }}" class="inline-block py-1.5 hover:underline">{{ link[1] }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endfor %}
+  </div>
+</footer>

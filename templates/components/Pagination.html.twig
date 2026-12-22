@@ -1,0 +1,13 @@
+{# url : modèle d'URL contenant __page__. #}
+{% props current, total, url %}
+{% if total > 1 %}
+  <nav aria-label="Pagination" {{ attributes.defaults({class: 'mt-8 flex items-center justify-between gap-3'}) }}>
+    {% if current > 1 %}
+      <twig:Button variant="outline" href="{{ url|replace({__page__: current - 1}) }}" rel="prev"><twig:Icon name="previous" />Précédent</twig:Button>
+    {% else %}<span class="w-32"></span>{% endif %}
+    <p class="text-center font-semibold">Page {{ current }} sur {{ total }}</p>
+    {% if current < total %}
+      <twig:Button variant="outline" href="{{ url|replace({__page__: current + 1}) }}" rel="next">Suivant<twig:Icon name="next" /></twig:Button>
+    {% else %}<span class="w-32"></span>{% endif %}
+  </nav>
+{% endif %}

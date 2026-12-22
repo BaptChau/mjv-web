@@ -1,0 +1,8 @@
+{% props matches, empty %}
+{% if matches is empty %}
+  <twig:EmptyState message="{{ empty }}" />
+{% else %}
+  <ul {{ attributes.defaults({class: 'divide-y divide-base-300 border-y border-base-300'}) }}>
+    {% for item in matches %}<twig:MatchRow :match="item" data-filter-target="item" data-filter-value="{{ teamService.getCategorySlug(item.team.category) }}" />{% endfor %}
+  </ul>
+{% endif %}

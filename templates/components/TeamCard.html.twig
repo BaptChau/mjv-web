@@ -1,0 +1,6 @@
+{% props team, slug %}
+<article {{ attributes.defaults({class: 'group relative'}) }}>
+  <twig:Photo :path="team.photoPath" folder="teams" ratio="aspect-[16/10]" />
+  <h2 class="heading mt-4 text-2xl"><a href="{{ path('app_team_show', {slug: slug, id: team.id}) }}" class="group-hover:underline after:absolute after:inset-0">{{ team.label|u.title }}</a></h2>
+  <p class="mt-1 text-muted"><twig:Gender :value="team.gender" />{% if team.coach %}, coach {{ team.coach }}{% endif %}</p>
+</article>

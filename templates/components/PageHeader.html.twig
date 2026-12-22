@@ -1,0 +1,10 @@
+{# En-tête orange des pages. Toujours en thème clair : noir sur orange. #}
+{% props title, intro = null, breadcrumb = [], width = 'wide' %}
+<header data-theme="light" {{ attributes.defaults({class: 'bg-primary text-primary-content'}) }}>
+  <div class="mx-auto px-4 py-8 sm:px-6 lg:py-11 {{ width == 'text' ? 'max-w-3xl' : 'max-w-[75rem]' }}">
+    {% if breadcrumb %}<twig:Breadcrumb :items="breadcrumb" />{% endif %}
+    <h1 class="heading text-4xl break-words lg:text-5xl">{{ title }}</h1>
+    {% if intro %}<p class="mt-2.5 max-w-[56ch] text-lg">{{ intro }}</p>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</header>

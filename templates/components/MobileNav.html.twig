@@ -1,0 +1,42 @@
+{# Barre d'onglets fixe et menu complet, sous le point de rupture lg. #}
+{% set route = app.request.attributes.get('_route') ?? '' %}
+<nav aria-label="Navigation rapide" class="fixed inset-x-0 bottom-0 z-30 border-t border-base-300 bg-base-100 pb-[env(safe-area-inset-bottom)] lg:hidden">
+  <ul class="grid grid-cols-5">
+    {% for tab in [
+      {route: 'app_main', match: 'app_main', label: 'Accueil', icon: 'home'},
+      {route: 'app_calendar', match: 'app_calendar', label: 'Matchs', icon: 'calendar'},
+      {route: 'app_team_index', match: 'app_team', label: 'Équipes', icon: 'team'},
+      {route: 'app_news', match: 'app_news', label: 'Actus', icon: 'news'},
+    ] %}
+      <li>
+        <a href="{{ path(tab.route) }}" {{ route starts with tab.match ? 'aria-current="page"'|raw }} class="flex min-h-14 flex-col items-center justify-center gap-0.5 border-t-4 border-transparent pb-1 text-[13px] font-semibold aria-[current]:border-primary aria-[current]:font-extrabold">
+          <twig:Icon name="{{ tab.icon }}" />{{ tab.label }}
+        </a>
+      </li>
+    {% endfor %}
+    <li>
+      <button type="button" data-controller="dialog" data-dialog-id-value="site-menu" data-action="dialog#open" aria-haspopup="dialog" class="flex min-h-14 w-full cursor-pointer flex-col items-center justify-center gap-0.5 border-t-4 border-transparent pb-1 text-[13px] font-semibold">
+        <twig:Icon name="menu" />Menu
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<twig:Modal id="site-menu" title="Menu">
+  <ul class="divide-y divide-base-300">
+    {% for link in [
+      {route: 'app_team_index', label: 'Équipes'},
+      {route: 'app_calendar', label: 'Calendrier'},
+      {route: 'app_news', label: 'Actualités'},
+      {route: 'app_club', label: 'Le club'},
+      {route: 'app_forum', label: 'Forum'},
+      {route: 'app_contact', label: 'Contact'},
+    ] %}
+      <li><a href="{{ path(link.route) }}" class="flex min-h-12 items-center text-lg font-bold">{{ link.label }}</a></li>
+    {% endfor %}
+    <li><twig:ThemeToggle variant="row" /></li>
+    {% if is_granted('ROLE_USER') %}
+      <li><a href="{{ path('app_logout') }}" data-turbo="false" class="flex min-h-12 items-center text-lg font-bold">Se déconnecter</a></li>
+    {% endif %}
+  </ul>
+</twig:Modal>

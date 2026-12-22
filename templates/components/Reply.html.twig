@@ -1,0 +1,10 @@
+{# Réponse et ses propres réponses. L'indentation s'arrête au 3e niveau. #}
+{% props answer, level = 0 %}
+<li>
+  <twig:Message author="{{ answer.post.author }}" body="{{ answer.post.body }}" class="flex gap-3 py-4" />
+  {% if answer.children %}
+    <ul class="{{ level < 3 ? 'border-l-2 border-base-300 pl-4 sm:ml-4 sm:pl-5' }}">
+      {% for child in answer.children %}<twig:Reply :answer="child" :level="level + 1" />{% endfor %}
+    </ul>
+  {% endif %}
+</li>

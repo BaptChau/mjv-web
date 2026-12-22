@@ -1,0 +1,14 @@
+{# Champ de formulaire Symfony : libellé, saisie, erreurs. #}
+{% props field, label = null, placeholder = null, autocomplete = null %}
+{% set multiline = 'textarea' in field.vars.block_prefixes %}
+{% set invalid = field.vars.errors|length > 0 %}
+{% set error_id = field.vars.id ~ '_error' %}
+{% set attr = {class: multiline ? 'textarea w-full min-h-40 text-base' : 'input w-full h-12 text-base'} %}
+{% if placeholder %}{% set attr = attr|merge({placeholder: placeholder}) %}{% endif %}
+{% if autocomplete %}{% set attr = attr|merge({autocomplete: autocomplete}) %}{% endif %}
+{% if invalid %}{% set attr = attr|merge({class: attr.class ~ (multiline ? ' textarea-error' : ' input-error'), 'aria-invalid': 'true', 'aria-describedby': error_id}) %}{% endif %}
+<div {{ attributes }}>
+  {{ form_label(field, label, {label_attr: {class: 'mb-1.5 block font-semibold'}}) }}
+  {{ form_widget(field, {attr: attr}) }}
+  {% if invalid %}<div id="{{ error_id }}" class="mt-1.5 font-semibold text-error">{{ form_errors(field) }}</div>{% endif %}
+</div>

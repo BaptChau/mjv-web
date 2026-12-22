@@ -1,0 +1,12 @@
+{# Bouton ou lien. variant : solid (principal), outline (secondaire), accent (orange). #}
+{% props variant = 'solid', href = null, type = 'button' %}
+{% set classes = 'btn min-h-12 h-auto px-5 py-2 text-base font-bold ' ~ {
+  solid: 'btn-secondary',
+  outline: 'btn-outline border-2',
+  accent: 'btn-primary',
+}[variant] %}
+{% if href %}
+  <a href="{{ href }}" {{ attributes.defaults({class: classes}) }}>{% block content %}{% endblock %}</a>
+{% else %}
+  <button type="{{ type }}" {{ attributes.defaults({class: classes}) }}>{{ block('content') }}</button>
+{% endif %}

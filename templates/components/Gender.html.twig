@@ -1,0 +1,3 @@
+{# Genre d'une équipe : null = mixte. #}
+{% props value = null %}
+{{- value is null ? 'Mixte' : (value ? 'Masculin' : 'Féminin') -}}
