@@ -1,3 +1,12 @@
-http://localhost {
+# Développement local. Les noms en .localhost pointent vers la machine sans
+# configuration dans les navigateurs courants.
+#   http://localhost         site public
+#   http://admin.localhost   administration (app.admin_host dans config/services.yaml)
+#   http://coach.localhost   coach-km-app, si sa stack tourne (port 8080 de la machine)
+http://localhost, http://admin.localhost {
     reverse_proxy app:8000
+}
+
+http://coach.localhost {
+    reverse_proxy host.docker.internal:8080
 }
