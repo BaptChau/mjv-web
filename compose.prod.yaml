@@ -31,7 +31,7 @@ services:
       - |
         cp -a /app/public/. /srv/public/ &&
         ln -sf /app/vendor /srv/vendor &&
-        chown -R appuser:appuser /srv/public &&
+        chown -R appuser:appuser /srv/public /app/public/uploads &&
         php bin/console doctrine:migrations:migrate --no-interaction &&
         php-fpm
 
