@@ -10,8 +10,9 @@ admin_fallback:
         route: admin_dashboard
         ignoreAttributes: ['path']
     requirements:
-        # Laisse passer le profiler et la barre de debug (/_profiler, /_wdt)
-        path: '(?!_).*'
+        # Laisse passer le profiler et la barre de debug (/_profiler, /_wdt). Un
+        # fichier statique manquant doit donner une 404, pas une redirection.
+        path: '(?!_|bundles/|build/).*'
 
 controllers:
     resource:

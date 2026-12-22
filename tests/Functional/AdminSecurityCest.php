@@ -59,6 +59,13 @@ class AdminSecurityCest
         $I->seeCurrentUrlEquals('/admin');
     }
 
+    /** A redirect would make the browser load an HTML page as a stylesheet. */
+    public function missingAssetsAreNotRedirectedOnTheAdminDomain(FunctionalTester $I): void
+    {
+        $I->amOnPage(self::ADMIN . '/bundles/easyadmin/missing.css');
+        $I->seeResponseCodeIs(404);
+    }
+
     protected function publicUrls(): array
     {
         return [
