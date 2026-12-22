@@ -1,0 +1,34 @@
+{#
+  Bandeau d'accueil : la surface de but d'un terrain de handball (ligne des 6 m
+  pleine, ligne des 9 m en pointillés, trait des 7 m) accueille le logo.
+  Tracé à l'échelle, 1 unité = 1 mètre.
+#}
+{% props title, intro %}
+<section data-theme="light" class="relative overflow-hidden bg-primary text-primary-content">
+  <div class="relative z-10 mx-auto max-w-[75rem] px-4 pt-8 sm:px-6 lg:py-22">
+    <div class="lg:w-[62%]">
+      <h1 class="heading text-[2.25rem] !leading-none sm:text-5xl lg:text-6xl">{{ title }}</h1>
+      <p class="mt-4 max-w-[34ch] text-lg lg:text-xl">{{ intro }}</p>
+      <div class="mt-6 flex flex-wrap gap-3">{% block content %}{% endblock %}</div>
+    </div>
+  </div>
+
+  {# Mobile : la surface est posée en bas #}
+  <div class="relative mx-auto mt-4 max-w-md pt-[20%] lg:hidden">
+    <svg aria-hidden="true" viewBox="0 0 15 6" class="block w-full overflow-visible">
+      <path d="M-3 6A9 9 0 0 1 6-3H9A9 9 0 0 1 18 6" fill="none" stroke="#fff" stroke-width=".1" stroke-dasharray=".6 .45"/>
+      <path d="M0 6A6 6 0 0 1 6 0H9A6 6 0 0 1 15 6Z" fill="#fff"/>
+    </svg>
+    <img src="{{ asset('images/logo.png') }}" alt="Logo du MJ Vaubécourt" width="344" height="364" class="absolute bottom-1 left-1/2 w-[35%] -translate-x-1/2">
+  </div>
+
+  {# Bureau : la surface est posée à droite #}
+  <div class="absolute top-1/2 right-0 hidden aspect-[2/3] w-[min(36%,35rem)] -translate-y-1/2 lg:block">
+    <svg aria-hidden="true" viewBox="0 0 10 15" class="block size-full overflow-visible">
+      <path d="M10-3A9 9 0 0 0 1 6V9A9 9 0 0 0 10 18" fill="none" stroke="#fff" stroke-width=".1" stroke-dasharray=".6 .45"/>
+      <path d="M10 0A6 6 0 0 0 4 6V9A6 6 0 0 0 10 15Z" fill="#fff"/>
+      <path d="M3 7V8" stroke="#fff" stroke-width=".1"/>
+    </svg>
+    <img src="{{ asset('images/logo.png') }}" alt="Logo du MJ Vaubécourt" width="344" height="364" class="absolute top-1/2 right-[3%] h-auto w-[52%] -translate-y-1/2">
+  </div>
+</section>

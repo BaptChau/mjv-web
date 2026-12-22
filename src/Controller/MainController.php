@@ -20,13 +20,11 @@ final class MainController extends AbstractController
         TeamMatchRepository $teamMatchRepository,
     ): Response
     {
-        $categories = $teamService->getAllWithCategoryLabel();
-
         return $this->render(view: 'main/index.html.twig', parameters:[
-            'lastPosts' => $forumService->getLastNPosts(5),
-            'highlightedCategories' => array_slice($categories, 0, 3),
+            'lastPosts' => $forumService->getLastNPosts(4),
+            'categories' => $teamService->getAllWithCategoryLabel(),
             'upcomingMatches' => $teamMatchRepository->findUpcoming(),
-            'latestNews' => $newsService->getLastNNews(2),
+            'latestNews' => $newsService->getLastNNews(3),
         ]);
     }
 

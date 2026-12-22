@@ -1,0 +1,9 @@
+{# Message d'un auteur : sujet, réponse ou commentaire. #}
+{% props author, body, date = null, large = false %}
+<article {{ attributes.defaults({class: 'flex gap-3'}) }}>
+  <twig:Avatar name="{{ author }}" />
+  <div class="min-w-0 flex-1">
+    <p><span class="font-bold">{{ author }}</span>{% if date %} <span class="text-sm text-muted"><twig:DateFr :date="date" /></span>{% endif %}</p>
+    <p class="mt-1 break-words whitespace-pre-line {{ large ? 'text-lg' }}">{{ body }}</p>
+  </div>
+</article>

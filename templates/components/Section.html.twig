@@ -1,0 +1,7 @@
+{# Bande de page. tone : plain ou soft. width : wide ou text. #}
+{% props tone = 'plain', width = 'wide' %}
+<section {{ attributes.defaults({class: tone == 'soft' ? 'bg-base-200' : ''}) }}>
+  <div class="mx-auto px-4 py-10 sm:px-6 lg:py-14 {{ width == 'text' ? 'max-w-3xl' : 'max-w-[75rem]' }}">
+    {% block content %}{% endblock %}
+  </div>
+</section>

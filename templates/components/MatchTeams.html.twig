@@ -1,0 +1,3 @@
+{# « Domicile – Extérieur », notre club en gras. #}
+{% props match %}
+<span {{ attributes }}><span class="{{ match.homeGame ? 'font-extrabold' }}">{{ match.homeTeam }}</span> – <span class="{{ match.homeGame ? '' : 'font-extrabold' }}">{{ match.awayTeam }}</span></span>

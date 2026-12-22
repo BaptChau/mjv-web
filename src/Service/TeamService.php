@@ -194,4 +194,25 @@ class TeamService
 
         return $groups;
     }
+
+    /**
+     * Nom compréhensible hors contexte : « Seniors M, Équipe 1 », « U18 Féminine ».
+     */
+    public function displayName(Team $team): string
+    {
+        $label = (string) $team->getLabel();
+        $category = $this->getCategoryLabel($team->getCategory());
+
+        if (str_starts_with(mb_strtolower($label), mb_strtolower($category))) {
+            return mb_strtoupper(mb_substr($label, 0, 1)) . mb_substr($label, 1);
+        }
+
+        $gender = match ($team->isGender()) {
+            true => ' M',
+            false => ' F',
+            null => '',
+        };
+
+        return sprintf('%s%s, %s', $category, $gender, $label);
+    }
 }

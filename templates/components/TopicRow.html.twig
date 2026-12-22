@@ -1,0 +1,7 @@
+{# Sujet du forum. À placer dans <ul>. #}
+{% props post, replies = null %}
+<li {{ attributes.defaults({class: 'group relative py-4'}) }}>
+  <h3 class="text-lg leading-snug font-bold"><a href="{{ path('app_forum_details', {id: post.id}) }}" class="group-hover:underline after:absolute after:inset-0">{{ post.title }}</a></h3>
+  {% if replies is not null %}<p class="mt-1 line-clamp-1">{{ post.body }}</p>{% endif %}
+  <p class="mt-1 text-sm text-muted">{{ post.author }}{% if replies is not null %}, {{ replies }} réponse{{ replies > 1 ? 's' }}{% endif %}</p>
+</li>

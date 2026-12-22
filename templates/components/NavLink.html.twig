@@ -1,0 +1,4 @@
+{# Lien de l'en-tête, actif sur toutes les routes commençant par `match`. #}
+{% props route, match = route %}
+{% set active = (app.request.attributes.get('_route') ?? '') starts with match %}
+<a href="{{ path(route) }}" {{ active ? 'aria-current="page"'|raw }} {{ attributes.defaults({class: 'inline-flex min-h-12 items-center border-y-4 border-transparent font-semibold hover:border-b-base-300 aria-[current]:border-b-primary'}) }}>{% block content %}{% endblock %}</a>

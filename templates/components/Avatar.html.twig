@@ -1,0 +1,7 @@
+{# Photo de profil, ou initiale à défaut. #}
+{% props name, picture = null %}
+{% if picture %}
+  <img src="{{ picture }}" alt="" referrerpolicy="no-referrer" {{ attributes.defaults({class: 'size-9 shrink-0 rounded-full object-cover'}) }}>
+{% else %}
+  <span aria-hidden="true" {{ attributes.defaults({class: 'inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-extrabold text-primary-content'}) }}>{{ name|first|upper }}</span>
+{% endif %}

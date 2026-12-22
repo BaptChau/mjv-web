@@ -1,0 +1,13 @@
+{#
+  Photo d'équipe ou d'article. L'administration n'enregistre que le nom du
+  fichier envoyé : `folder` indique son dossier dans /uploads.
+#}
+{% props path = null, folder, alt = '', ratio = 'aspect-[3/2]', eager = false %}
+{% if path %}
+  {% set src = path starts with 'http' or path starts with '/' ? path : asset('uploads/' ~ folder ~ '/' ~ path) %}
+  <img src="{{ src }}" alt="{{ alt }}" {% if not eager %}loading="lazy"{% endif %} {{ attributes.defaults({class: 'w-full rounded-box bg-base-200 object-cover ' ~ ratio}) }}>
+{% else %}
+  <div {{ attributes.defaults({class: 'flex w-full items-center justify-center rounded-box bg-base-200 ' ~ ratio}) }}>
+    <img src="{{ asset('images/logo.png') }}" alt="" loading="lazy" class="h-1/2 opacity-25 grayscale">
+  </div>
+{% endif %}

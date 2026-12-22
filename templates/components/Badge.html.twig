@@ -1,0 +1,8 @@
+{# Étiquette courte. tone : accent, soft, solid, outline. #}
+{% props tone = 'soft' %}
+<span {{ attributes.defaults({class: 'inline-block shrink-0 rounded-selector px-2.5 py-0.5 text-[13px] font-bold ' ~ {
+  accent: 'bg-primary text-primary-content',
+  soft: 'bg-base-200 text-base-content',
+  solid: 'bg-secondary text-secondary-content',
+  outline: 'ring-[1.5px] ring-inset ring-current',
+}[tone]}) }}>{% block content %}{% endblock %}</span>

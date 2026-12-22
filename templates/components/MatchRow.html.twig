@@ -1,0 +1,23 @@
+{# Ligne de match : score et résultat s'il est joué, lieu sinon. À placer dans <ul>. #}
+{% props match %}
+{% set outcome = match.outcome %}
+{% set time = match.matchDate|date('H:i') %}
+<li {{ attributes.defaults({class: 'grid grid-cols-[5.25rem_1fr] items-center gap-x-4 gap-y-2 py-4 sm:grid-cols-[6rem_1fr_auto] sm:gap-x-6'}) }}>
+  <div class="self-start sm:self-center">
+    <twig:DateFr :date="match.matchDate" format="short" class="block text-lg leading-tight font-extrabold sm:text-xl" />
+    {% if time != '00:00' %}<span class="text-muted">{{ match.matchDate|date('H\\hi') }}</span>{% endif %}
+  </div>
+  <div class="min-w-0">
+    <p class="text-sm text-muted">{{ teamService.displayName(match.team) }}{% if match.matchDay %}, {{ match.matchDay|lower }}{% endif %}</p>
+    <p class="text-lg leading-snug break-words"><twig:MatchTeams :match="match" /></p>
+    {% if not outcome %}<p class="text-sm text-muted">{{ match.venue ?? 'Lieu à confirmer' }}</p>{% endif %}
+  </div>
+  <div class="col-start-2 flex items-center gap-3 sm:col-start-3">
+    {% if outcome %}
+      <span class="text-2xl font-extrabold whitespace-nowrap tabular-nums sm:text-3xl">{{ match.homeScore }} – {{ match.awayScore }}</span>
+      <twig:Badge tone="{{ {win: 'solid', loss: 'outline', draw: 'soft'}[outcome] }}">{{ {win: 'Victoire', loss: 'Défaite', draw: 'Nul'}[outcome] }}</twig:Badge>
+    {% else %}
+      <twig:Badge tone="{{ match.homeGame ? 'accent' : 'soft' }}">{{ match.homeGame ? 'Domicile' : 'Extérieur' }}</twig:Badge>
+    {% endif %}
+  </div>
+</li>

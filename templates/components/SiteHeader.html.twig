@@ -1,0 +1,27 @@
+<header class="border-b border-base-300 bg-base-100">
+  <div class="mx-auto flex min-h-16 max-w-[75rem] items-center gap-6 px-4 sm:px-6 lg:min-h-19">
+    <a href="{{ path('app_main') }}" class="mr-auto flex items-center gap-3">
+      <span class="rounded-field bg-white p-0.5"><img src="{{ asset('images/logo.png') }}" alt="" width="344" height="364" class="h-11 w-auto lg:h-13"></span>
+      <span class="heading text-lg">MJ Vaubécourt</span>
+    </a>
+    <nav aria-label="Navigation principale" class="hidden lg:block">
+      <ul class="flex items-center gap-6">
+        <li><twig:NavLink route="app_team_index" match="app_team">Équipes</twig:NavLink></li>
+        <li><twig:NavLink route="app_calendar">Calendrier</twig:NavLink></li>
+        <li><twig:NavLink route="app_news">Actualités</twig:NavLink></li>
+        <li><twig:NavLink route="app_club">Le club</twig:NavLink></li>
+        <li><twig:NavLink route="app_forum">Forum</twig:NavLink></li>
+        <li><twig:NavLink route="app_contact">Contact</twig:NavLink></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <twig:ThemeToggle class="btn btn-ghost btn-square hidden size-12 lg:inline-flex" />
+      {% if is_granted('ROLE_USER') %}
+        <twig:Avatar name="{{ app.user.name }}" :picture="app.user.picture" />
+        <a href="{{ path('app_logout') }}" data-turbo="false" class="hidden py-3 font-semibold hover:underline lg:block">Se déconnecter</a>
+      {% else %}
+        <twig:Button href="{{ path('app_login') }}">Connexion</twig:Button>
+      {% endif %}
+    </div>
+  </div>
+</header>

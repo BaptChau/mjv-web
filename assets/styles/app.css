@@ -1,4 +1,119 @@
 @import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+
+/*
+ * Couleurs du club, tirées du logo : orange #FD7F28 et noir.
+ * L'orange sert de fond ou de filet, jamais de couleur de texte sur blanc
+ * (contraste insuffisant). Le texte posé sur l'orange est toujours noir.
+ */
 @plugin "daisyui" {
-    themes: light --default, dark --prefersdark, halloween;
-};
+    themes: light --default, dark;
+}
+
+@plugin "daisyui/theme" {
+    name: "light";
+    default: true;
+    color-scheme: light;
+    --color-base-100: #ffffff;
+    --color-base-200: #f5f4f2;
+    --color-base-300: #dbd8d4;
+    --color-base-content: #14110f;
+    --color-primary: #fd7f28;
+    --color-primary-content: #14110f;
+    --color-secondary: #14110f;
+    --color-secondary-content: #ffffff;
+    --color-accent: #fd7f28;
+    --color-accent-content: #14110f;
+    --color-neutral: #14110f;
+    --color-neutral-content: #ffffff;
+    --color-success: #d9f2e0;
+    --color-success-content: #0f3d20;
+    --color-error: #b3261e;
+    --color-error-content: #ffffff;
+    --radius-selector: 0.25rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.5rem;
+    --border: 1.5px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@plugin "daisyui/theme" {
+    name: "dark";
+    default: false;
+    prefersdark: false;
+    color-scheme: dark;
+    --color-base-100: #14110f;
+    --color-base-200: #1f1b18;
+    --color-base-300: #3d3732;
+    --color-base-content: #f5f4f2;
+    --color-primary: #fd7f28;
+    --color-primary-content: #14110f;
+    --color-secondary: #f5f4f2;
+    --color-secondary-content: #14110f;
+    --color-accent: #fd7f28;
+    --color-accent-content: #14110f;
+    --color-neutral: #000000;
+    --color-neutral-content: #ffffff;
+    --color-success: #17492a;
+    --color-success-content: #d9f2e0;
+    --color-error: #ff9c93;
+    --color-error-content: #14110f;
+    --radius-selector: 0.25rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.5rem;
+    --border: 1.5px;
+    --depth: 0;
+    --noise: 0;
+}
+
+@theme {
+    --font-sans: "Archivo Variable", system-ui, sans-serif;
+}
+
+/* Titres : Archivo élargi, comme un numéro de maillot. */
+@utility heading {
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
+}
+
+/* Texte secondaire : au moins 4.5:1 dans les deux thèmes. */
+@utility text-muted {
+    color: color-mix(in oklab, var(--color-base-content) 72%, var(--color-base-100));
+}
+
+/* Lien souligné à l'orange du club. */
+@utility link-club {
+    font-weight: 700;
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-primary);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+/* Bordures de champ lisibles (3:1 minimum). */
+.input:not([aria-invalid="true"]),
+.select,
+.textarea:not([aria-invalid="true"]) {
+    --input-color: color-mix(in oklab, var(--color-base-content) 60%, var(--color-base-100));
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+}

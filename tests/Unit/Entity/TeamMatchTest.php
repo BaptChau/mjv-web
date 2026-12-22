@@ -116,4 +116,29 @@ class TeamMatchTest extends TestCase
         self::assertInstanceOf(TeamMatch::class, $match->setStatus('played'));
         self::assertInstanceOf(TeamMatch::class, $match->setMatchDay('J1'));
     }
+
+    /** @dataProvider provideOutcomes */
+    public function testOutcomeIsSeenFromTheClub(string $home, string $away, ?int $homeScore, ?int $awayScore, bool $isHome, ?string $outcome): void
+    {
+        $match = (new TeamMatch())
+            ->setTeam((new Team())->setLabel('Équipe 1'))
+            ->setHomeTeam($home)
+            ->setAwayTeam($away)
+            ->setHomeScore($homeScore)
+            ->setAwayScore($awayScore);
+
+        self::assertSame($isHome, $match->isHomeGame());
+        self::assertSame($outcome, $match->getOutcome());
+    }
+
+    public static function provideOutcomes(): iterable
+    {
+        yield 'home win' => ['MJ VAUBECOURT', 'VERDUN', 30, 20, true, 'win'];
+        yield 'home loss' => ['MJ Vaubécourt', 'VERDUN', 20, 30, true, 'loss'];
+        yield 'away win' => ['VERDUN', 'MJ VAUBECOURT 2', 20, 30, false, 'win'];
+        yield 'away loss' => ['VERDUN', 'MJ VAUBECOURT', 30, 20, false, 'loss'];
+        yield 'draw' => ['VERDUN', 'MJ VAUBECOURT', 25, 25, false, 'draw'];
+        yield 'not played' => ['MJ VAUBECOURT', 'VERDUN', null, null, true, null];
+        yield 'internal label' => ['Équipe 1', 'VERDUN', 30, 20, true, 'win'];
+    }
 }

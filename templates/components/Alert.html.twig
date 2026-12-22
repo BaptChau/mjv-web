@@ -1,0 +1,2 @@
+{% props tone = 'success' %}
+<div role="{{ tone == 'error' ? 'alert' : 'status' }}" {{ attributes.defaults({class: 'rounded-box p-4 font-semibold ' ~ (tone == 'error' ? 'bg-error text-error-content' : 'bg-success text-success-content')}) }}>{% block content %}{% endblock %}</div>

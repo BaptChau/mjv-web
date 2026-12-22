@@ -1,0 +1,11 @@
+{% props id, title %}
+<dialog id="{{ id }}" class="modal modal-bottom sm:modal-middle" aria-labelledby="{{ id }}-title">
+  <div class="modal-box max-w-xl">
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <h2 id="{{ id }}-title" class="heading text-2xl">{{ title }}</h2>
+      <form method="dialog"><button class="btn btn-ghost btn-square size-11" aria-label="Fermer"><twig:Icon name="close" /></button></form>
+    </div>
+    {% block content %}{% endblock %}
+  </div>
+  <form method="dialog" class="modal-backdrop"><button tabindex="-1">Fermer</button></form>
+</dialog>

@@ -1,0 +1,8 @@
+{# Bascule clair / sombre. variant : icon (en-tête) ou row (menu mobile). #}
+{% props variant = 'icon' %}
+<button type="button" data-controller="theme" data-action="theme#toggle theme:changed@window->theme#render"
+  {{ attributes.defaults({class: variant == 'icon' ? 'btn btn-ghost btn-square size-12' : 'flex min-h-12 w-full cursor-pointer items-center gap-3 text-lg font-bold'}) }}>
+  <span data-theme-target="light"><twig:Icon name="moon" /></span>
+  <span data-theme-target="dark" hidden><twig:Icon name="sun" /></span>
+  <span data-theme-target="label" class="{{ variant == 'icon' ? 'sr-only' }}">Changer de thème</span>
+</button>

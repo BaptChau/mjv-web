@@ -1,13 +1,18 @@
 # MJ Vaubécourt — Site Web
 
-Site officiel du club de handball MJ Vaubécourt. Construit avec Symfony 7.4, Tailwind CSS, Alpine.js et Turbo.
+Site officiel du club de handball MJ Vaubécourt. Construit avec Symfony 7.4, Tailwind CSS, Stimulus et Turbo.
 
 ## Stack technique
 
 - **Backend** : PHP 8.2 + Symfony 7.4
-- **Frontend** : Webpack Encore, Tailwind CSS 4, DaisyUI, Alpine.js, Hotwired Turbo
+- **Frontend** : Webpack Encore, Tailwind CSS 4, DaisyUI, Twig Components, Hotwired Turbo et Stimulus
 - **Base de données** : PostgreSQL 16
 - **Conteneurisation** : Docker + Docker Compose
+
+## Interface
+
+Les composants Twig sont dans `templates/components/` et s'utilisent avec `<twig:Button>`, `<twig:MatchRow>`, etc.
+Les couleurs du club et la typographie sont définies dans `assets/styles/app.css`.
 
 ## Prérequis
 

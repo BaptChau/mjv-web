@@ -6,6 +6,7 @@ use App\Entity\ForumPost;
 use App\Entity\NewsComment;
 use App\Entity\NewsPost;
 use App\Entity\Team;
+use App\Entity\TeamMatch;
 use App\Enum\CategoryEnum;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -70,6 +71,8 @@ class AppFixtures extends Fixture
             }
         }
 
+        $teams = [];
+
         // Teams: one per category; Baby -> gender null, others -> two teams (gender true and false)
         foreach (CategoryEnum::cases() as $case) {
             $labelBase = CategoryEnum::getLabel($case);
@@ -83,6 +86,7 @@ class AppFixtures extends Fixture
                 $team->setPhotoPath("https://picsum.photos/seed/team_{$case->value}/800/600");
                 $team->setCategory($case->value);
                 $manager->persist($team);
+                $teams[] = $team;
             } else {
                 foreach ([true, false] as $gender) {
                     $team = new Team();
@@ -93,7 +97,33 @@ class AppFixtures extends Fixture
                     $team->setPhotoPath("https://picsum.photos/seed/team_{$case->value}_" . ($gender ? 'm' : 'f') . "/800/600");
                     $team->setCategory($case->value);
                     $manager->persist($team);
+                    $teams[] = $team;
                 }
+            }
+        }
+
+        // Matches: one played last week and one upcoming per team, names as scraped
+        $opponents = ['BAR LE DUC HB', 'VERDUN HB', 'COMMERCY HB', 'SAINT DIZIER HB', 'REVIGNY HB'];
+        foreach ($teams as $i => $team) {
+            foreach ([-1, 1] as $direction) {
+                $home = ($i + ($direction > 0 ? 1 : 0)) % 2 === 0;
+                $opponent = $opponents[$i % count($opponents)];
+
+                $match = new TeamMatch();
+                $match->setTeam($team);
+                $match->setMatchDate(
+                    (new \DateTimeImmutable(sprintf('%+d days', $direction * ($i % 6 + 1))))->setTime(14 + $i % 7, $i % 2 * 30)
+                );
+                $match->setHomeTeam($home ? 'MJ VAUBECOURT' : $opponent);
+                $match->setAwayTeam($home ? $opponent : 'MJ VAUBECOURT');
+                $match->setMatchDay('Journée ' . ($direction > 0 ? 9 : 8));
+                $match->setVenue($home ? 'Salle des sports de Vaubécourt' : null);
+                if ($direction < 0) {
+                    $match->setHomeScore(24 + $i % 5);
+                    $match->setAwayScore(26);
+                    $match->setStatus('played');
+                }
+                $manager->persist($match);
             }
         }
 

@@ -1,0 +1,9 @@
+{% props news %}
+<article {{ attributes.defaults({class: 'group relative'}) }}>
+  <twig:Photo :path="news.imgPath" folder="news" />
+  <p class="mt-3.5 mb-1 text-sm text-muted"><twig:DateFr :date="news.createdAt" /></p>
+  <h3 class="text-xl leading-snug font-bold">
+    <a href="{{ path('app_news_details', {id: news.id}) }}" class="group-hover:underline after:absolute after:inset-0">{{ news.title }}</a>
+  </h3>
+  <p class="mt-1.5 line-clamp-2 text-muted">{{ news.content|striptags|u.truncate(170, '…') }}</p>
+</article>

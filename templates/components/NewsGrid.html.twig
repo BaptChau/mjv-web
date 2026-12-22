@@ -1,0 +1,8 @@
+{% props items, empty = 'Aucune actualité pour le moment.' %}
+{% if items is empty %}
+  <twig:EmptyState message="{{ empty }}" />
+{% else %}
+  <ul class="grid gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    {% for item in items %}<li><twig:NewsCard :news="item" /></li>{% endfor %}
+  </ul>
+{% endif %}

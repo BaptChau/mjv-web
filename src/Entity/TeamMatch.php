@@ -155,4 +155,35 @@ class TeamMatch
 
         return $this;
     }
+
+    /**
+     * Les noms d'équipes viennent de la fédération (« MJ VAUBECOURT ») et ne
+     * correspondent pas au libellé interne de l'équipe (« Équipe 1 »).
+     */
+    public function isHomeGame(): bool
+    {
+        $home = str_replace('é', 'e', mb_strtolower((string) $this->homeTeam));
+
+        return str_contains($home, 'vaubecourt')
+            || ($this->team !== null && $this->homeTeam === $this->team->getLabel());
+    }
+
+    /**
+     * Résultat du point de vue du club, null tant que le score est inconnu.
+     *
+     * @return 'win'|'loss'|'draw'|null
+     */
+    public function getOutcome(): ?string
+    {
+        if ($this->homeScore === null || $this->awayScore === null) {
+            return null;
+        }
+
+        $difference = $this->homeScore - $this->awayScore;
+        if ($difference === 0) {
+            return 'draw';
+        }
+
+        return ($difference > 0) === $this->isHomeGame() ? 'win' : 'loss';
+    }
 }

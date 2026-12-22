@@ -1,0 +1,19 @@
+{# Bandeau noir du prochain match, sous le bandeau d'accueil. #}
+{% props match = null %}
+<section data-theme="dark" aria-label="Prochain match" class="bg-base-100 text-base-content">
+  <div class="mx-auto flex max-w-[75rem] flex-wrap items-center gap-x-10 gap-y-3 px-4 py-5 sm:px-6">
+    {% if match %}
+      <div>
+        <p class="font-bold text-primary">Prochain match</p>
+        <p class="text-xl font-extrabold first-letter:uppercase"><twig:DateFr :date="match.matchDate" format="full" />{% if match.matchDate|date('H:i') != '00:00' %}, {{ match.matchDate|date('H\\hi') }}{% endif %}</p>
+      </div>
+      <div class="min-w-0 flex-[1_1_18rem]">
+        <p class="text-xl break-words"><twig:MatchTeams :match="match" /></p>
+        <p class="text-muted">{{ teamService.displayName(match.team) }}. {{ match.venue ?? 'Lieu à confirmer' }}</p>
+      </div>
+    {% else %}
+      <p class="flex-1 text-lg">Les prochains matchs seront annoncés ici.</p>
+    {% endif %}
+    <twig:Button variant="outline" href="{{ path('app_calendar') }}">Tout le calendrier</twig:Button>
+  </div>
+</section>
