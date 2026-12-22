@@ -4,6 +4,7 @@ namespace App\Tests\Functional;
 
 use App\Entity\AdminUser;
 use App\Tests\Functional\Support\FunctionalTester;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 
 class AdminLoginThrottlingCest
 {
@@ -18,7 +19,7 @@ class AdminLoginThrottlingCest
         ]);
 
         for ($i = 0; $i <= self::LOGIN_ATTEMPTS; ++$i) {
-            $I->amOnPage('/mjv-admin-connect');
+            $I->amOnPage($this->loginUrl($I));
         }
 
         for ($i = 1; $i <= self::LOGIN_ATTEMPTS; ++$i) {
@@ -32,9 +33,15 @@ class AdminLoginThrottlingCest
         $I->see('Trop de tentatives de connexion échouées, veuillez réessayer dans');
     }
 
+    /** Absolute, because the admin may be served on a host of its own. */
+    private function loginUrl(FunctionalTester $I): string
+    {
+        return $I->grabService('router')->generate('admin_login', [], UrlGeneratorInterface::ABSOLUTE_URL);
+    }
+
     private function submitLogin(FunctionalTester $I, string $password): void
     {
-        $I->amOnPage('/mjv-admin-connect');
+        $I->amOnPage($this->loginUrl($I));
         $I->submitForm('form', ['_username' => 'admin@example.com', '_password' => $password]);
     }
 }
