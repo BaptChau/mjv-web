@@ -1,0 +1,23 @@
+# Limits on the public write endpoints. Only valid submissions consume a token
+# (see App\RateLimiter\SubmissionLimiter): page views, typos and forms without a
+# valid CSRF token cost nothing. The admin login is limited separately by
+# `login_throttling` in security.yaml.
+#
+# State lives in cache.rate_limiter (cache.app, i.e. var/cache): enough for one
+# php-fpm container, but counters restart from zero on each deploy. No lock is
+# used: with 5 workers, a burst may at worst let a few extra messages through.
+framework:
+    rate_limiter:
+        # Anonymous, so counted per client IP. Nobody writes to the club ten times
+        # an hour, but several members may share the sports hall's Wi-Fi.
+        contact_form:
+            policy: sliding_window
+            limit: 10
+            interval: '1 hour'
+
+        # Counted per logged-in user, so a shared IP does not matter. Leaves room
+        # for a lively discussion (one message a minute) while stopping a flood.
+        forum_post:
+            policy: sliding_window
+            limit: 10
+            interval: '10 minutes'
