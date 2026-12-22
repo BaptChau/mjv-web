@@ -1,4 +1,4 @@
-<?php  //[STAMP] 2b5f48a7192d7b6e0caf4be706f66d93
+<?php  //[STAMP] 52b27c1124c9121947d50e923857a2ba
 // phpcs:ignoreFile
 namespace App\Tests\Functional\Support\_generated;
 

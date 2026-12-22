@@ -30,3 +30,4 @@ suites:
                     depends: Symfony
                     cleanup: true
                 - Asserts
+                - App\Tests\Functional\Support\Helper\RateLimiter

@@ -4,12 +4,14 @@ namespace App\Controller;
 
 use App\Entity\ForumPost;
 use App\Form\ForumPostForm;
+use App\RateLimiter\SubmissionLimiter;
 use App\Repository\ForumPostRepository;
 use App\Service\ForumService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class ForumController extends AbstractController
@@ -95,17 +97,30 @@ final class ForumController extends AbstractController
         defaults: ['postId' => 0],
         methods:[Request::METHOD_POST]
     )]
-    public function postNewPost(?int $postId, Request $request, EntityManagerInterface $em): Response
-    {
+    public function postNewPost(
+        ?int $postId,
+        Request $request,
+        EntityManagerInterface $em,
+        SubmissionLimiter $submissionLimiter,
+        RateLimiterFactoryInterface $forumPostLimiter,
+    ): Response {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
         $sanitizedPostId = $postId === 0 ? null : $postId;
 
         $post = new ForumPost();
-        $form = $this->createForm(ForumPostForm::class, $post);
+        $form = $this->createForm(ForumPostForm::class, $post, ['parent' => $sanitizedPostId !== null]);
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+            if ($refusal = $submissionLimiter->consume($forumPostLimiter, $request, $this->getUser())) {
+                return $this->render('forum/rate_limited.html.twig', [
+                    'form' => $form->createView(),
+                    'message' => $refusal->getMessage(),
+                    'postId' => $sanitizedPostId,
+                ], $refusal->createResponse());
+            }
+
             $post = $form->getData();
             $post->setFlag(false);
             if ($sanitizedPostId != null) {
